@@ -1,0 +1,63 @@
+{
+  "bufferBlocks": 12,
+  "tables": [
+    {
+      "name": "student",
+      "records": 10000,
+      "blocks": 1000,
+      "sortedOn": "id",
+      "columns": [
+        { "name": "id",      "type": "int",    "distinct": 10000, "min": 1, "max": 10000 },
+        { "name": "name",    "type": "string", "distinct": 9500 },
+        { "name": "year",    "type": "int",    "distinct": 4,     "min": 1, "max": 4 },
+        { "name": "dept_id", "type": "int",    "distinct": 20,    "min": 1, "max": 20 },
+        { "name": "gpa",     "type": "float",  "distinct": 400,   "min": 6, "max": 10 }
+      ],
+      "indexes": [
+        { "column": "id",      "type": "btree", "clustering": true,  "height": 3 },
+        { "column": "year",    "type": "btree", "clustering": false, "height": 2 },
+        { "column": "dept_id", "type": "hash",  "clustering": false }
+      ]
+    },
+    {
+      "name": "enrollment",
+      "records": 50000,
+      "blocks": 2500,
+      "sortedOn": "course_id",
+      "columns": [
+        { "name": "student_id", "type": "int", "distinct": 10000, "min": 1,    "max": 10000 },
+        { "name": "course_id",  "type": "int", "distinct": 400,   "min": 1,    "max": 400 },
+        { "name": "grade",      "type": "int", "distinct": 5,     "min": 6,    "max": 10 },
+        { "name": "year",       "type": "int", "distinct": 6,     "min": 2021, "max": 2026 }
+      ],
+      "indexes": [
+        { "column": "course_id",  "type": "btree", "clustering": true,  "height": 2 },
+        { "column": "student_id", "type": "btree", "clustering": false, "height": 3 }
+      ]
+    },
+    {
+      "name": "course",
+      "records": 400,
+      "blocks": 40,
+      "sortedOn": "id",
+      "columns": [
+        { "name": "id",      "type": "int",    "distinct": 400, "min": 1, "max": 400 },
+        { "name": "title",   "type": "string", "distinct": 400 },
+        { "name": "credits", "type": "int",    "distinct": 4,   "min": 2, "max": 8 },
+        { "name": "dept_id", "type": "int",    "distinct": 20,  "min": 1, "max": 20 }
+      ],
+      "indexes": [
+        { "column": "id", "type": "btree", "clustering": true, "height": 2 }
+      ]
+    },
+    {
+      "name": "department",
+      "records": 20,
+      "blocks": 2,
+      "columns": [
+        { "name": "id",   "type": "int",    "distinct": 20, "min": 1, "max": 20 },
+        { "name": "name", "type": "string", "distinct": 20 }
+      ]
+    }
+  ]
+}

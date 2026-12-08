@@ -1,0 +1,17 @@
+# Build output
+build/
+target/
+*.class
+cost-estimator.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
